@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "@textlint-rule/no-unmatched-pair": true,
+    "ja-no-successive-word": true,
+    "ja-no-redundant-expression": {
+      "severity": "warning",
+      "dictOptions": {
+        "dict3": { "disabled": true },
+        "dict4": { "disabled": true }
+      }
+    }
+  }
+}

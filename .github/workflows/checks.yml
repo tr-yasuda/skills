@@ -1,0 +1,42 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Repository checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+
+      - name: Check Nix definitions
+        run: nix flake check path:./nix --no-update-lock-file
+
+      - name: Install dependencies
+        run: nix develop path:./nix --no-update-lock-file -c pnpm install --frozen-lockfile
+
+      - name: Check repository
+        run: nix develop path:./nix --no-update-lock-file -c pnpm check
+
+      - name: Verify action dependencies
+        run: nix develop path:./nix --no-update-lock-file -c pnpm actions:verify
+        env:
+          GH_TOKEN: ${{ github.token }}

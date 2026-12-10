@@ -1,4 +1,6 @@
 # Logs
+/.direnv/
+/result
 logs
 *.log
 npm-debug.log*

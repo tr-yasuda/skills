@@ -1,0 +1,24 @@
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+trustPolicy: no-downgrade
+trustLockfile: false
+blockExoticSubdeps: true
+strictDepBuilds: true
+allowBuilds: {}
+engineStrict: true
+verifyDepsBeforeRun: error
+
+# textlint 16.1.4's glob range excludes the GHSA-qxr8-q827-836c fix.
+# glob's minimatch must also include the GHSA-3924-r96c-gp9w fix.
+# micromark-extension-math 3.1.0's KaTeX range excludes GHSA-238p-pmpm-9mq7's fix.
+overrides:
+  textlint@16.1.4>glob: 14.0.6
+  glob@14.0.6>minimatch: 11.0.10
+  micromark-extension-math@3.1.0>katex: 0.18.2
+
+# GitHub cannot read the second lockfile document used to pin pnpm.
+# Nix and engines.pnpm enforce the version instead.
+pmOnFail: ignore
+skills:
+  dirs: []
