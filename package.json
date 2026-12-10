@@ -8,7 +8,7 @@
     "format:check": "oxfmt --check .",
     "lint:actions:syntax": "actionlint",
     "lint:actions:security": "zizmor --offline --strict-collection .github/workflows",
-    "lint:js": "oxlint --deny-warnings --no-error-on-unmatched-pattern .",
+    "lint": "oxlint --deny-warnings --no-error-on-unmatched-pattern .",
     "lint:md": "markdownlint-cli2",
     "lint:nix": "nixfmt --check nix/*.nix",
     "lint:spell": "cspell --no-progress '**/*.md'",

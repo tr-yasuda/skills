@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 ```
 
 Node.js と pnpm、Nix と GitHub Actions の検査ツールは Nix で固定しています。
-文章・JavaScript の検査ツールは `pnpm-lock.yaml` で固定しています。
+文章・JavaScript・TypeScript の検査ツールは `pnpm-lock.yaml` で固定しています。
 Git の SHA-256 形式でも開発環境に入れるよう、Nix の定義だけを `path:./nix` から読み込みます。
 
 direnv を使う場合は、このリポジトリで `direnv allow` を実行します。
@@ -27,7 +27,7 @@ direnv を使う場合は、このリポジトリで `direnv allow` を実行し
 | `pnpm lint:text`             | 日本語の括弧・連続語・冗長表現を確認        |
 | `pnpm lint:md`               | Markdown の見出し・リスト・リンクなどを確認 |
 | `pnpm lint:spell`            | 英単語・技術用語の綴りを確認                |
-| `pnpm lint:js`               | JavaScript・`.mjs` などを oxlint で確認     |
+| `pnpm lint`                  | JavaScript・TypeScript を oxlint で確認     |
 | `pnpm lint:actions:syntax`   | Actions の構文を確認                        |
 | `pnpm lint:actions:security` | Actions の危険な設定を確認                  |
 | `pnpm format:check`          | Nix 以外の整形状態を確認                    |
