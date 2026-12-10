@@ -1,7 +1,5 @@
 # skills
 
-人間が読み、保守できる skill を作るためのリポジトリです。
-
 ## 開発環境
 
 Nix の flakes を有効にした環境で、次を実行します。
@@ -9,7 +7,6 @@ Nix の flakes を有効にした環境で、次を実行します。
 ```bash
 nix develop path:./nix
 pnpm install --frozen-lockfile
-pnpm check
 ```
 
 Node.js と pnpm、Nix と GitHub Actions の検査ツールは Nix で固定しています。
@@ -21,27 +18,24 @@ direnv を使う場合は、このリポジトリで `direnv allow` を実行し
 
 ## 検査と整形
 
-| コマンド              | 用途                                        |
-| --------------------- | ------------------------------------------- |
-| `pnpm check`          | lint・整形状態・既知の脆弱性をまとめて確認  |
-| `pnpm lint:text`      | 日本語の括弧・連続語・冗長表現を確認        |
-| `pnpm lint:md`        | Markdown の見出し・リスト・リンクなどを確認 |
-| `pnpm lint:spell`     | 英単語・技術用語の綴りを確認                |
-| `pnpm lint:js`        | JavaScript・`.mjs` などを oxlint で確認     |
-| `pnpm lint:actions`   | Actions の構文と危険な設定を確認            |
-| `pnpm format`         | oxfmt と nixfmt で整形                      |
-| `pnpm security:audit` | 開発用依存を含めて既知の脆弱性を確認        |
+| コマンド                     | 用途                                        |
+| ---------------------------- | ------------------------------------------- |
+| `pnpm lint:text`             | 日本語の括弧・連続語・冗長表現を確認        |
+| `pnpm lint:md`               | Markdown の見出し・リスト・リンクなどを確認 |
+| `pnpm lint:spell`            | 英単語・技術用語の綴りを確認                |
+| `pnpm lint:js`               | JavaScript・`.mjs` などを oxlint で確認     |
+| `pnpm lint:actions:syntax`   | Actions の構文を確認                        |
+| `pnpm lint:actions:security` | Actions の危険な設定を確認                  |
+| `pnpm format:check`          | Nix 以外の整形状態を確認                    |
+| `pnpm lint:nix`              | Nix の整形状態を確認                        |
+| `pnpm format`                | oxfmt で Nix 以外を整形                     |
+| `pnpm format:nix`            | nixfmt で Nix を整形                        |
+| `pnpm security:audit`        | 開発用依存を含めて既知の脆弱性を確認        |
+
+CI は検査ごとにステップを分け、失敗した検査をステップ名から確認できるようにしています。
+ローカルでも、確認したい対象のコマンドを個別に実行してください。
 
 括弧の閉じ忘れなどはエラーにし、冗長表現は警告にしています。
-警告を直すときも、推測を事実に変えたり、必要な条件を削ったりしないでください。
-文体・句読点・文章の長さは強制しません。
-
-lint は、説明の重複や判断に必要な情報の欠落を判定できません。
-skill の作成・変更時は、依頼と根拠を読み直し、次を確認してからレビューに出してください。
-
-- 前置きや言い換えが増えただけの箇所を削る。
-- 誰が、どの条件で、何をするのかを明示する。
-- 根拠・例外・停止条件を残す。不明な情報は推測で補わない。
 
 `.editorconfig` でエディターと整形ツールの改行・インデントを揃えています。
 Markdown の末尾2空白による改行は、エディターの自動削除から除外しています。
@@ -50,8 +44,9 @@ Markdown の末尾2空白による改行は、エディターの自動削除か�
 
 ```bash
 pnpm update --latest
-pnpm check
 ```
+
+更新後は「検査と整形」にある検査コマンドを個別に実行してください。
 
 依存は公開から7日以上経った版を選び、公開日時が不明な場合も導入を止めます。
 インストール時スクリプトは、未承認のものがあれば処理を止めます。
@@ -71,7 +66,8 @@ Actions の参照を変更した場合は、GitHub に認証済みの環境で l
 ```bash
 pnpm actions:lock
 pnpm actions:verify
-pnpm check
 ```
+
+更新後は「検査と整形」にある検査コマンドを個別に実行してください。
 
 変更した Action の公開元・リリース・コミットを確認し、workflow と lockfile を一緒にレビューしてください。

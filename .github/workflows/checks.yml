@@ -33,8 +33,32 @@ jobs:
       - name: Install dependencies
         run: nix develop path:./nix --no-update-lock-file -c pnpm install --frozen-lockfile
 
-      - name: Check repository
-        run: nix develop path:./nix --no-update-lock-file -c pnpm check
+      - name: Check Markdown
+        run: nix develop path:./nix --no-update-lock-file -c pnpm lint:md
+
+      - name: Check Japanese prose
+        run: nix develop path:./nix --no-update-lock-file -c pnpm lint:text
+
+      - name: Check spelling
+        run: nix develop path:./nix --no-update-lock-file -c pnpm lint:spell
+
+      - name: Check JavaScript
+        run: nix develop path:./nix --no-update-lock-file -c pnpm lint:js
+
+      - name: Check workflow syntax
+        run: nix develop path:./nix --no-update-lock-file -c pnpm lint:actions:syntax
+
+      - name: Check workflow security
+        run: nix develop path:./nix --no-update-lock-file -c pnpm lint:actions:security
+
+      - name: Check formatting
+        run: nix develop path:./nix --no-update-lock-file -c pnpm format:check
+
+      - name: Check Nix formatting
+        run: nix develop path:./nix --no-update-lock-file -c pnpm lint:nix
+
+      - name: Audit dependencies
+        run: nix develop path:./nix --no-update-lock-file -c pnpm security:audit
 
       - name: Verify action dependencies
         run: nix develop path:./nix --no-update-lock-file -c pnpm actions:verify
