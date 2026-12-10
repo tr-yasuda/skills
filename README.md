@@ -2,6 +2,7 @@
 
 ## 開発環境
 
+対応環境は x86-64 Linux・ARM64 Linux・Apple Silicon Mac です。
 Nix の flakes を有効にした環境で、次を実行します。
 
 ```bash
@@ -15,6 +16,9 @@ Git の SHA-256 形式でも開発環境に入れるよう、Nix の定義だけ
 
 direnv を使う場合は、このリポジトリで `direnv allow` を実行します。
 `.envrc` を変更した場合も、その内容を確認してから許可し直してください。
+
+未確認のブランチや PR に切り替える前に、`direnv deny` で自動読み込みを止めてください。
+切り替え後に `.envrc` と `nix/` の定義・lockfile を確認し、信頼できる内容なら `direnv allow` を実行します。
 
 ## 検査と整形
 
@@ -57,9 +61,11 @@ cooldown と公開元の信頼性確認に通っても、依存が安全だと�
 `minimumReleaseAgeExclude` に特定の版だけを追加し、理由を残してください。
 検査を通すためだけに待機期間やスクリプト制限を無効にしないでください。
 
-pnpm の版は `nix/pnpm.nix` と `package.json` の指定を合わせて更新します。
+pnpm を更新するときは、`nix/pnpm.nix` の `version` と3環境分の配布物の `hash`、
+`package.json` の `engines.pnpm` と `packageManager` を合わせて更新します。
+更新後は Nix の開発環境で `pnpm --version` を実行し、指定した版と一致することを確認してください。
 GitHub が依存を読み取れる1文書の lockfile を保つため、pnpm 自身による版の自動切り替えは使いません。
-版が合わない場合は処理を止めるので、Nix の開発環境から実行してください。
+依存のインストールは pnpm の版が合わなければ失敗します。Nix の開発環境から実行してください。
 
 Actions の参照を変更した場合は、GitHub に認証済みの環境で lockfile を更新します。
 

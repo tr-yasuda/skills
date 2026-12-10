@@ -17,8 +17,9 @@ overrides:
   glob@14.0.6>minimatch: 11.0.10
   micromark-extension-math@3.1.0>katex: 0.18.2
 
-# GitHub cannot read the second lockfile document used to pin pnpm.
-# Nix and engines.pnpm enforce the version instead.
+# Recording pnpm's version adds a leading lockfile document.
+# GitHub cannot read the dependency graph in the second document.
+# Nix pins pnpm; engines.pnpm rejects incompatible versions on install.
 pmOnFail: ignore
 skills:
   dirs: []
