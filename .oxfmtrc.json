@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    "pnpm-lock.yaml",
+    "nix/flake.lock",
+    ".github/workflows/actions.lock",
+    "node_modules",
+    ".direnv",
+    ".git",
+    ".agents",
+    ".codex",
+    ".aws"
+  ],
+  "proseWrap": "preserve",
+  "embeddedLanguageFormatting": "off"
+}
