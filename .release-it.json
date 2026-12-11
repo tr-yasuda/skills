@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/release-it/schema/release-it.json",
+  "git": {
+    "commit": false,
+    "requireUpstream": false,
+    "getLatestTagFromAllRefs": true,
+    "tagName": "v${version}",
+    "pushArgs": ["--tags"],
+    "pushRepo": "https://github.com/tr-yasuda/skills.git"
+  },
+  "npm": false,
+  "github": {
+    "release": true,
+    "releaseName": "v${version}",
+    "autoGenerate": true,
+    "tokenRef": "GH_TOKEN"
+  }
+}
