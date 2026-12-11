@@ -1,0 +1,3 @@
+interface:
+  display_name: "Babysit"
+  short_description: "PR 作成からブランチ更新・競合解消・レビュー対応と再依頼まで継続する"
