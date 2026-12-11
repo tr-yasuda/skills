@@ -1,0 +1,3 @@
+interface:
+  display_name: "Architecture Testing"
+  short_description: "設計上の制約を実行可能な検査にし、通常の開発と CI で継続して守る"
