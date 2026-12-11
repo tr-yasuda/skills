@@ -34,7 +34,7 @@ fi
 latest=$(git tag --list --sort=-version:refname |
   awk -v pattern="$version_pattern" '$0 ~ pattern && !found { print; found = 1 }')
 if [[ -z "$latest" ]]; then
-  pnpm release 0.1.0
+  pnpm release 0.1.0 --git.tagMatch=v0.1.0
 else
   pnpm release patch --git.tagMatch="$latest"
 fi
