@@ -1,0 +1,5 @@
+interface:
+  display_name: "Propose"
+  short_description: "利用者の目的と使い勝手を検討し、意思決定に必要な提案を簡潔に示す"
+policy:
+  allow_implicit_invocation: false
