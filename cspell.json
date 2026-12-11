@@ -15,6 +15,7 @@
     "oxlint",
     "pnpm",
     "textlint",
+    "unslop",
     "zizmor"
   ]
 }

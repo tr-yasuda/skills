@@ -1,0 +1,3 @@
+interface:
+  display_name: "Unslop"
+  short_description: "文章の意味とコードの動作を保ち、人が判断や処理を追いやすい形に整える"
