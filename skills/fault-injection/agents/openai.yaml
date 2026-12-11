@@ -1,0 +1,3 @@
+interface:
+  display_name: "Fault Injection"
+  short_description: "管理下のテスト環境で障害を注入し、データ・資源・復旧を検証する"
