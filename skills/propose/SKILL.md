@@ -1,6 +1,7 @@
 ---
 name: propose
 description: 実装前や方針を決める場面で、利用者の目的と使い勝手を検討し、意思決定に必要な提案を簡潔に示す。
+disable-model-invocation: true
 ---
 
 # Propose

@@ -1,6 +1,7 @@
 ---
 name: unslop
 description: 文章やコードを、人が理解し、判断や処理を追いやすい形に編集する。冗長な説明、曖昧な表現、意図を隠す構造、不要な一時コードを整理したいときに使う。
+disable-model-invocation: true
 ---
 
 # Unslop
