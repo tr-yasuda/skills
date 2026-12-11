@@ -11,6 +11,7 @@
   "npm": false,
   "github": {
     "release": true,
+    "makeLatest": "legacy",
     "releaseName": "v${version}",
     "autoGenerate": true,
     "tokenRef": "GH_TOKEN"
