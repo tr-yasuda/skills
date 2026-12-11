@@ -1,0 +1,3 @@
+interface:
+  display_name: "Experiment"
+  short_description: "技術選定・設計案・性能改善を比較可能な実験で確かめ、実測から判断する"
