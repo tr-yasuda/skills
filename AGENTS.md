@@ -7,10 +7,12 @@
 
 ## コミットと PR
 
-- コミットの件名と PR タイトルは `type(scope): summary` の形式にする。scope が不要な場合は `type: summary` とする。
+- コミットの件名と PR タイトルは `type(scope): summary` または `type: summary` の形式にする。
+  scope は変更範囲にかかわらず省略してよい。
 - type は、機能追加なら `feat`、不具合修正なら `fix`、説明文書だけの変更なら `docs` など、変更の目的に合わせる。
 - scope には対象の skill や構成要素の名前を使い、summary には変更内容を簡潔に書く。
   例: `feat(eval-skill): add blinded skill comparisons`
+  scope を省略する例: `docs: clarify commit and PR naming rules`
 
 ## 文章の変更
 
