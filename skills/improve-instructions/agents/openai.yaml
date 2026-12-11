@@ -1,0 +1,3 @@
+interface:
+  display_name: "Improve Instructions"
+  short_description: "AGENTS.md や skill の指示を比較実験し、削除・言い換えから最終検証まで進める"
