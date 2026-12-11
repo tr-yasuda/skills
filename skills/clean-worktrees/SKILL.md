@@ -1,6 +1,7 @@
 ---
 name: clean-worktrees
 description: 現在のリポジトリで、マージ済みで1週間更新されていない worktree を調べ、削除対象を確認して掃除する。
+disable-model-invocation: true
 ---
 
 # Clean Worktrees
