@@ -20,24 +20,20 @@ version_pattern='^v[0-9]+\.[0-9]+\.[0-9]+$'
 tag=$(git tag --points-at "$GITHUB_SHA" --sort=-version:refname |
   awk -v pattern="$version_pattern" '$0 ~ pattern && !found { print; found = 1 }')
 
-if [[ -z "$tag" ]]; then
-  latest=$(git tag --list --sort=-version:refname |
-    awk -v pattern="$version_pattern" '$0 ~ pattern && !found { print; found = 1 }')
-  if [[ -z "$latest" ]]; then
-    tag=v0.1.0
-  else
-    IFS=. read -r major minor patch <<< "${latest#v}"
-    tag="v$major.$minor.$((10#$patch + 1))"
+if [[ -n "$tag" ]]; then
+  releases=$(gh api --paginate "repos/$GH_REPO/releases" --jq '.[].tag_name')
+  if grep -Fxq -- "$tag" <<< "$releases"; then
+    echo "Release $tag already exists; skipping."
+    exit 0
   fi
-fi
-
-releases=$(gh api --paginate "repos/$GH_REPO/releases" --jq '.[].tag_name')
-if grep -Fxq -- "$tag" <<< "$releases"; then
-  echo "Release $tag already exists; skipping."
+  pnpm release --no-increment --git.tagMatch="$tag" --no-git.tag --no-git.push
   exit 0
 fi
 
-gh release create "$tag" \
-  --target "$GITHUB_SHA" \
-  --title "$tag" \
-  --generate-notes
+latest=$(git tag --list --sort=-version:refname |
+  awk -v pattern="$version_pattern" '$0 ~ pattern && !found { print; found = 1 }')
+if [[ -z "$latest" ]]; then
+  pnpm release 0.1.0
+else
+  pnpm release patch --git.tagMatch="$latest"
+fi

@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "release": "release-it --ci",
     "format": "oxfmt --write .",
     "format:nix": "nixfmt nix/*.nix",
     "format:check": "oxfmt --check .",
@@ -23,6 +24,7 @@
     "markdownlint-cli2": "0.24.2",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
+    "release-it": "21.1.3",
     "textlint": "16.1.4",
     "textlint-rule-ja-no-redundant-expression": "4.0.2",
     "textlint-rule-ja-no-successive-word": "2.1.0"

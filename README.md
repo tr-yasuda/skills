@@ -3,6 +3,7 @@
 ## リリース
 
 `skills/` の変更を main に push・マージすると、検査の成功後に GitHub Release を自動作成します。
+バージョンの更新・タグ作成・公開には [release-it](https://github.com/release-it/release-it) を使います。
 バージョンは初回が `v0.1.0`、以降は既存の最大の `vX.Y.Z` タグから patch を1つ上げます。
 リリースのタグは、その push のコミットを指します。リリースノートは GitHub が生成します。
 `skills/` 以外の変更だけではリリースしません。
