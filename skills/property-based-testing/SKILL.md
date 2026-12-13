@@ -1,6 +1,6 @@
 ---
 name: property-based-testing
-description: 境界値、状態遷移、シリアライズ、データ変換、計算処理などについて、仕様から性質を定め、多数の入力や操作列で検証する。反例の縮小・再現と回帰テストの追加に使う。
+description: 仕様から性質を定め、多数の入力や操作列で検証する。
 ---
 
 # Property-Based Testing
