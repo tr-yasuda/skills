@@ -1,5 +1,19 @@
 # skills
 
+## Codex CLI での自動選択
+
+依頼に合うスキルが選ばれないときは、名前と一緒に説明文もモデルに渡して試せます。
+
+```bash
+codex --disable omit_skill_descriptions
+```
+
+毎回説明文を渡すには、`~/.codex/config.toml` の `[features]` に `omit_skill_descriptions = false` を設定します。
+説明文の分だけ入力トークンが増えます。
+
+明示指定専用の `clean-worktrees`、`multi-scan`、`propose`、`threat-model`、`unslop` は、
+この設定でも自動選択の候補に載りません。依頼に `$propose` のようにスキル名を含めてください。
+
 ## リリース
 
 `skills/` の変更を main に push・マージすると、検査の成功後に GitHub Release を自動作成します。
