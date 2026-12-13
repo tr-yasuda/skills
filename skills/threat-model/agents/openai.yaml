@@ -1,0 +1,5 @@
+interface:
+  display_name: "Threat Model"
+  short_description: "実装前にシステムの脅威を分析し、設計上の対策と検証条件を示す"
+policy:
+  allow_implicit_invocation: false
