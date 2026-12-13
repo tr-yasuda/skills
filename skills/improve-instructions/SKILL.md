@@ -1,6 +1,6 @@
 ---
 name: improve-instructions
-description: AGENTS.md や skill の指示を、削除・言い換えのアブレーション実験で改善する。目的・目標を固定し、成果への効果を測定して、編集と最終検証まで自律的に進める。
+description: AGENTS.md や skill の指示を、削除・言い換えのアブレーション実験で改善する。
 ---
 
 # Improve Instructions

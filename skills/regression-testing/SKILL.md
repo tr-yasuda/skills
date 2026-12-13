@@ -1,6 +1,6 @@
 ---
 name: regression-testing
-description: リファクタリング、実装の置き換え、依存更新で、既存動作を記録する Characterization と、旧版・新版や参照実装を比較する Differential testing により、意図しない振る舞いの変化を検出する。
+description: リファクタリング、実装の置き換え、依存更新で、意図しない振る舞いの変化を検出する。
 ---
 
 # Regression Testing
