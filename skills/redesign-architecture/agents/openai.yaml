@@ -1,0 +1,3 @@
+interface:
+  display_name: "Redesign Architecture"
+  short_description: "変更や障害の実例から、既存の責務分担・依存関係・抽象化を見直す"
