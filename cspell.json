@@ -5,9 +5,11 @@
   "ignorePaths": ["node_modules/**", ".direnv/**", ".git/**", ".agents/**", ".codex/**", ".aws/**"],
   "words": [
     "actionlint",
+    "antipatterns",
     "corepack",
     "direnv",
     "envrc",
+    "Karwin",
     "markdownlint",
     "nixfmt",
     "nixpkgs",
