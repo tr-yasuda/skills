@@ -11,7 +11,7 @@ codex --disable omit_skill_descriptions
 毎回説明文を渡すには、`~/.codex/config.toml` の `[features]` に `omit_skill_descriptions = false` を設定します。
 説明文の分だけ入力トークンが増えます。
 
-明示指定専用の `clean-worktrees`、`multi-scan`、`propose`、`threat-model`、`unslop-code` は、
+明示指定専用の `clean-worktrees`、`multi-scan`、`propose`、`shape-up`、`threat-model`、`unslop-code` は、
 この設定でも自動選択の候補に載りません。依頼に `$propose` のようにスキル名を含めてください。
 
 ## リリース
