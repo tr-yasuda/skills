@@ -1,6 +1,7 @@
 ---
 name: shape-up
 description: 機能要望を、使える時間と人員で実現できる企画書にまとめる。
+disable-model-invocation: true
 ---
 
 # Shape Up
