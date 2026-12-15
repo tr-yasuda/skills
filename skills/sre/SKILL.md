@@ -1,35 +1,29 @@
 ---
 name: sre
-description: Site Reliability Engineering（SRE）の実務を支援する。サービスの信頼性設計、本番準備、容量・過負荷対策、監視と当番、障害対応・復旧・事後検証、トイル削減、運用の引き継ぎを扱う。
+description: 信頼性の指標と目標（SLI・SLO）、エラーバジェットによるリリース判断、本番設計・審査、トイル削減、監視・当番、障害対応、復旧、運用移管に使う。
 ---
 
-# Site Reliability Engineering
+障害中は被害の拡大を止め、並行して証拠と破損前のデータを保全する。本番変更、対外連絡、負荷試験、復元は対象と権限を確かめる。
 
-障害が進行中なら、利用者への影響と次の被害を止める手段を先に確認する。原因究明や目標の新設を復旧の前提にしない。
-相談では判断と根拠を返す。本番変更、対外連絡、負荷試験、復元は依頼された権限と対象を確かめ、実行できない操作は提案と明記する。
+必要な資料を開く。
 
-依頼に該当する資料を開く。複数の問題がつながる場合は、判断に必要になった資料を続けて読む。
-
-| 利用場面                                                        | 参照先                                               |
-| --------------------------------------------------------------- | ---------------------------------------------------- |
-| 運用責任を決める、要求経路と依存先をたどる、設計を単純にする    | [サービス設計](references/service.md)                |
-| 利用者に約束する水準、SLI・SLO・SLA、エラーバジェットと変更判断 | [目標とリスク](references/objectives.md)             |
-| 手作業が増える、自動化が暴走する、運用ツールを開発する          | [トイルと自動化](references/automation.md)           |
-| アラートの見逃しや鳴りすぎ、監視基盤の設計                      | [監視と通知](references/monitoring.md)               |
-| 当番の負荷、割り込み、新任者の訓練                              | [当番と育成](references/on-call.md)                  |
-| 障害の初動、緩和、指揮、交代、復旧宣言                          | [インシデント対応](references/incident.md)           |
-| 不具合の切り分け、原因仮説の検証                                | [診断](references/diagnosis.md)                      |
-| 再発を防ぐ、小さな障害を横断して分析する                        | [事後検証と障害記録](references/learning.md)         |
-| ビルド、設定変更、段階的な配布、切り戻し                        | [リリース](references/release.md)                    |
-| 信頼性試験、災害訓練、テスト基盤の設計                          | [試験と演習](references/testing.md)                  |
-| 需要を予測する、障害時の配置・資源とコストを見積もる            | [容量計画](references/capacity.md)                   |
-| 地域・サーバー間の負荷の偏り、接続の移動                        | [負荷分散](references/balancing.md)                  |
-| 過負荷、再試行の増幅、連鎖障害からの回復                        | [流量制御](references/overload.md)                   |
-| 分断、リーダー選出、ロック、複製の整合性                        | [分散合意](references/consensus.md)                  |
-| 定期実行の欠落・重複、パイプラインの遅延・再処理                | [ジョブとデータ処理](references/jobs.md)             |
-| データ消失・破損、バックアップ、復元検証                        | [データ保護](references/recovery.md)                 |
-| 新サービスの公開可否、外部依存先との調整                        | [ローンチ審査](references/launch.md)                 |
-| チームの立て直し、運用会議、共同開発、引き継ぎ・離脱            | [協業と本番運用の受け入れ](references/engagement.md) |
-| 原典の節・図表・注・事例や文献を照合する                        | [原典索引](references/source.md)                     |
+- [サービス設計・運用責任](references/service.md)
+- [SLI・SLO・SLA、変更判断](references/objectives.md)
+- [トイルと自動化](references/automation.md)
+- [監視と通知](references/monitoring.md)
+- [当番・割り込み・育成](references/on-call.md)
+- [障害の初動・指揮・交代・終結](references/incident.md)
+- [原因の切り分け](references/diagnosis.md)
+- [事後検証と障害記録](references/learning.md)
+- [ビルド・設定配布・切り戻し](references/release.md)
+- [信頼性試験と災害演習](references/testing.md)
+- [需要予測と容量計画](references/capacity.md)
+- [負荷分散と接続管理](references/balancing.md)
+- [過負荷・再試行・連鎖障害](references/overload.md)
+- [分断・リーダー選出・分散合意](references/consensus.md)
+- [定期ジョブとデータ処理](references/jobs.md)
+- [データ保護と復元](references/recovery.md)
+- [公開可否と外部依存](references/launch.md)
+- [運用移管・チーム支援・共同開発](references/engagement.md)
 
 退避前は移動先の容量とデータの鮮度、増設分の返却前は残る処理能力と流入を比べる。切替や返却は段階ごとに利用者の操作が最後まで成功するか確かめ、悪化時に戻す条件を示す。

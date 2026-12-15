@@ -1,3 +1,0 @@
-interface:
-  display_name: "Define SLO"
-  short_description: "利用者の体験から信頼性の目標を定め、エラーバジェットで変更の可否を判断する"
