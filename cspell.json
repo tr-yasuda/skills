@@ -9,7 +9,6 @@
     "corepack",
     "direnv",
     "envrc",
-    "Karwin",
     "markdownlint",
     "nixfmt",
     "nixpkgs",
