@@ -1,0 +1,3 @@
+interface:
+  display_name: "Site Reliability Engineering"
+  short_description: "サービスの設計から本番運用、障害復旧、チームの改善までを支援する"
