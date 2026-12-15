@@ -1,0 +1,5 @@
+interface:
+  display_name: "Unslop Code"
+  short_description: "コードの動作を保ちながら、処理の流れとコメントを読みやすく整理する"
+policy:
+  allow_implicit_invocation: false
