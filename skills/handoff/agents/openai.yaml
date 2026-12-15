@@ -1,0 +1,3 @@
+interface:
+  display_name: "Handoff"
+  short_description: "裁量と文脈を保って担当を引き継ぐ"
