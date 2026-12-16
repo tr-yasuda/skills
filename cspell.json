@@ -16,6 +16,7 @@
     "Kleppmann",
     "Lamport",
     "linearizable",
+    "linearization",
     "markdownlint",
     "MVCC",
     "nixfmt",

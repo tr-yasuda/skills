@@ -5,25 +5,23 @@ description: データシステムの設計・実装・レビュー・障害調�
 
 # Design Data Systems
 
-利用者の操作を一つ選び、何をもって成功とするか、成功後に誰がどの値をいつ読める必要があるかを確かめる。仕組みの質問では、同じ入力で方式ごとの結果が分かれる例を示す。
+利用者が成功と受け取った後、誰がいつ何を読めるべきかを確かめ、保証が破れる操作順を探す。既知の仕組みはそのまま使う。判断を左右する前提や例外が不明なときだけ、下の一覧の英単語を使って `references/英単語.md` を直接開く。まず一つ選び、別の判断が必要なら追加する。
 
-## 相談から資料を選ぶ
+- 負荷と検索では、平均に隠れる偏り、更新時の費用、集約で失う情報を見る。
+- 新旧の混在では、読み取った値を書き戻す経路と切り戻しを追う。
+- 複製・分割・並行処理では、複数の書き手が同じ前提で動いた場合と、交代後に届く処理を試す。
+- 再送と復元では、確定済みの作用、再開位置の前後で欠ける履歴、派生先への再適用を調べる。
+- 公開・削除・予測では、既に渡った情報や判断をどこまで取り消せるか、誰が不利益を受けるかを確かめる。
 
-全体レビューでは全行を点検し、対象外とした根拠を確認する。
+全体レビューでは各項目の該当性を点検する。製品の保証は対象版と設定で確認する。対処の代償と未確認の前提を伝える。検証は隔離環境で実施し、保存結果と利用者の見え方を照合する。破損を広げる操作は復元元と再開位置が分かるまで保留する。
 
-| 相談                                             | 参照先                                                                                                                                                                                                                             |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 負荷が偏る、遅い、変更しにくい                   | [負荷と運用](references/foundations/reliability.md)、[索引と分析](references/foundations/storage.md)、[分割と経路](references/distributed-data/partitioning.md)                                                                    |
-| 関係を表現する、問い合わせを組み立てる           | [モデルと言語](references/foundations/models.md)、[保存と検索](references/foundations/storage.md)                                                                                                                                  |
-| 新旧のコードが混在する、データを移行・再構築する | [符号化と互換性](references/foundations/encoding.md)、[一括処理](references/derived-data/batch.md)、[変更の取り込み](references/derived-data/streams.md)、[切替と照合](references/derived-data/integration.md)                     |
-| 更新が消える、読み値が戻る、切替後も旧担当が動く | [複製と競合](references/distributed-data/replication.md)、[部分障害と時計](references/distributed-data/faults.md)、[順序と合意](references/distributed-data/consensus.md)                                                          |
-| 同時操作や再試行で制約が破れる、応答がない       | [分離と競合](references/distributed-data/transactions.md)、[通信と停止](references/distributed-data/faults.md)、[合意とコミット](references/distributed-data/consensus.md)、[再送と監査](references/derived-data/correctness.md)   |
-| 集計が合わない、通知が重複する、再生したい       | [バッチと結合](references/derived-data/batch.md)、[時間・配信・外部出力](references/derived-data/streams.md)、[正本から端末まで](references/derived-data/integration.md)、[操作全体の保証](references/derived-data/correctness.md) |
-| 履歴を残す、予測や追跡に使う、削除する           | [不変ログの制約](references/derived-data/streams.md)、[派生先](references/derived-data/integration.md)、[本人への影響](references/derived-data/responsibility.md)                                                                  |
+## 判断別の参照先
 
-[用語と出典](references/glossary.md) からも引ける。製品の保証を判断するときは、対象版の設定・仕様・実装で前提を確かめる。
-
-## 設計と実装を確かめる
-
-- 同じ負荷・故障条件で現状と代案を比べる。得られる保証、増える待ち時間・保存量・運用作業、選択が変わる条件を示す。
-- 実装や検証では隔離した環境で、利用者からの見え方と保存結果を独立に照合する。破損を広げる再実行や切替は、復元元と再開位置が分かるまで保留する。観測済みの結果と未検証の仮説を区別する。
+- 故障 failures、負荷 load、保守 maintenance、用語 glossary
+- モデル schema、問い合わせ queries、グラフ graph、保存 engines、索引 indexes、分析 analytics
+- 形式 formats、新旧互換 compatibility、移行 migration、正本 sources、責務 boundaries、端末 clients
+- 担当交代 failover、遅延 lag、競合 conflicts、クォーラムと削除の競合 quorum、分割 keys、副索引 distribution、再配置 routing
+- 原子性 atomicity、分離 isolation、直列化 serial、時刻 clocks、リースと障害モデル lease、応答なし timeouts
+- 線形化 linearization、因果 order、分散コミット commit、合意と選出 election
+- 再計算 replay、結合 joins、公開 publish、反復 iteration、配信 delivery、変更履歴 changes、窓 windows、再開 restart
+- 再送 retry、制約 constraints、監査 audit、予測 prediction、収集と削除 privacy
