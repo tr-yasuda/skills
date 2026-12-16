@@ -1,6 +1,6 @@
 ---
 name: sre
-description: 信頼性の指標と目標（SLI・SLO）、エラーバジェットによるリリース判断、本番設計・審査、トイル削減、監視・当番、障害対応、復旧、運用移管に使う。
+description: サービスの信頼性目標（SLO）を定め、エラーバジェットを基に公開・停止・再開を判断する。本番設計・審査、当番を呼ぶ条件と対応手順、障害の緩和・復旧、トイル削減、運用移管に使う。
 ---
 
 障害中は被害の拡大を止め、並行して証拠と破損前のデータを保全する。本番変更、対外連絡、負荷試験、復元は対象と権限を確かめる。
@@ -8,12 +8,12 @@ description: 信頼性の指標と目標（SLI・SLO）、エラーバジェッ�
 必要な資料を開く。
 
 - [サービス設計・運用責任](references/service.md)
-- [SLI・SLO・SLA、変更判断](references/objectives.md)
+- [利用者に約束する水準と変更判断（SLI・SLO・SLA）](references/objectives.md)
 - [トイルと自動化](references/automation.md)
-- [監視と通知](references/monitoring.md)
+- [当番を呼ぶ条件と通知の到達確認](references/monitoring.md)
 - [当番・割り込み・育成](references/on-call.md)
 - [障害の初動・指揮・交代・終結](references/incident.md)
-- [原因の切り分け](references/diagnosis.md)
+- [緩和策を選び、原因を切り分ける](references/diagnosis.md)
 - [事後検証と障害記録](references/learning.md)
 - [ビルド・設定配布・切り戻し](references/release.md)
 - [信頼性試験と災害演習](references/testing.md)
