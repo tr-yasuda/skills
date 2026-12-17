@@ -1,0 +1,3 @@
+interface:
+  display_name: "Model Domain"
+  short_description: "業務の実例から用語の意味と不変条件を特定し、モデルと集約の境界を決める"
