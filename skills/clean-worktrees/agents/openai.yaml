@@ -1,2 +1,5 @@
+interface:
+  display_name: "Clean Worktrees"
+  short_description: "PR とローカルの変更を確認し、承認された worktree だけを削除する"
 policy:
   allow_implicit_invocation: false
