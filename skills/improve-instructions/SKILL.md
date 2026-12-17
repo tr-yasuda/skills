@@ -1,6 +1,7 @@
 ---
 name: improve-instructions
 description: AGENTS.md や skill の指示を、削除・言い換えのアブレーション実験で改善する。
+disable-model-invocation: true
 ---
 
 # Improve Instructions
