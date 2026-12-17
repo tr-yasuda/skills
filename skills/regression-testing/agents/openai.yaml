@@ -1,0 +1,3 @@
+interface:
+  display_name: "Regression Testing"
+  short_description: "変更前後の振る舞いを比較し、意図しない違いを検出する"

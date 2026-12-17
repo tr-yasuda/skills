@@ -1,2 +1,5 @@
+interface:
+  display_name: "Eval Skill"
+  short_description: "スキルの新旧を伏せて成果物と実行履歴を比較し、採用を判断する"
 policy:
   allow_implicit_invocation: false

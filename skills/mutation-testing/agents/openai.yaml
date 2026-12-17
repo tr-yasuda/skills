@@ -1,0 +1,3 @@
+interface:
+  display_name: "Mutation Testing"
+  short_description: "実装に一時的な誤りを入れ、既存のテストが見逃す条件を探す"

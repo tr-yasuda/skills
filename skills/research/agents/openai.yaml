@@ -1,0 +1,3 @@
+interface:
+  display_name: "Research"
+  short_description: "公式資料や実装を調べ、対象のバージョンで実際の挙動を確かめる"

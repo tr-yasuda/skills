@@ -1,0 +1,3 @@
+interface:
+  display_name: "Optimize Performance"
+  short_description: "処理の遅さやリソース消費の原因を測定で絞り、改善効果を確かめる"

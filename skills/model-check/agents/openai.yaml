@@ -1,0 +1,3 @@
+interface:
+  display_name: "Model Check"
+  short_description: "並行処理や障害復旧の設計をモデル検査器で検証し、反例を調べる"
