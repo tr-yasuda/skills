@@ -1,3 +1,3 @@
 interface:
   display_name: "Plan Delivery"
-  short_description: "目的から実行順序と検証可能な作業単位を決め、結果に応じて見直す"
+  short_description: "利用者に価値を届ける順序を決め、担当者に渡せる作業依頼を作る"
