@@ -1,6 +1,7 @@
 ---
 name: eval-skill
 description: Skill の旧版と新版を、実行側には評価目的を知らせず、評価側には新旧を伏せて比較する。実験設計、独立環境での実行、成果物と実行履歴による評価、採用判断を行うときに使う。
+disable-model-invocation: true
 ---
 
 # Eval Skill
