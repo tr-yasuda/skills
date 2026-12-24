@@ -1,6 +1,6 @@
 ---
 name: property-based-testing
-description: 仕様から性質を定め、多数の入力や操作列で検証する。
+description: 仕様から性質を定め、入力や操作列を自動生成して実装を検査する。境界値の組み合わせや操作履歴に依存する不具合の探索、失敗例の縮小と回帰テスト化に使う。
 ---
 
 # Property-Based Testing

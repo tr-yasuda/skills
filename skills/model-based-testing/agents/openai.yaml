@@ -1,0 +1,3 @@
+interface:
+  display_name: "Model-Based Testing"
+  short_description: "モデルの操作列と実装の応答・状態・副作用を照合し、最初の不一致を再現する"
