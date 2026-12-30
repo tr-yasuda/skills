@@ -12,7 +12,7 @@ codex --disable omit_skill_descriptions
 説明文の分だけ入力トークンが増えます。
 
 明示指定専用の `clean-worktrees`、`eval-skill`、`improve-instructions`、`multi-scan`、
-`propose`、`shape-up`、`threat-model`、`unslop-code` は、
+`propose`、`shape-up`、`swarm`、`threat-model`、`tower`、`unslop-code` は、
 この設定でも自動選択の候補に載りません。依頼に `$propose` のようにスキル名を含めてください。
 
 ## リリース

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Tower"
+  short_description: "複数の仕事を子エージェントに割り振り、依存関係と進捗を管理して成果を届ける"
+policy:
+  allow_implicit_invocation: false
