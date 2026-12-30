@@ -1,0 +1,5 @@
+interface:
+  display_name: "Swarm"
+  short_description: "複数の対象を子エージェントで並列処理し、漏れや重複を確かめて結果をまとめる"
+policy:
+  allow_implicit_invocation: false
